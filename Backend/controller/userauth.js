@@ -2,6 +2,7 @@ import bcrypt from "bcrypt";
 import User from "../models/usermodel.js";
 import { generateToken } from "../utils/token.js";
 import crypto from "crypto"
+import {SendOTP} from "../utils/mail.js"
 export const signup = async (req, res) => {
   try {
     const { fullname, email, password, mobileNo, role } = req.body;
@@ -132,6 +133,7 @@ export const signIn = async (req, res) => {
 export const sendOtp = async (req, res) => {
   try {
     const { email } = req.body;
+    console.log(email)
 
     if (!email) {
       return res.status(400).json({
@@ -230,6 +232,7 @@ export const verifyOtp = async (req, res) => {
 export const changepassword = async (req, res) => {
   try {
     const { email, password, confirmpassword } = req.body;
+    console.log(email , password , confirmpassword)
 
     // Validate fields
     if (!email || !password || !confirmpassword) {
@@ -290,3 +293,35 @@ export const changepassword = async (req, res) => {
 };
 
 
+
+export const checkUser = async (req, res) => {
+  try {
+    const userId = req.userId; 
+    console.log(userId)
+
+    if (!userId) {
+      return res.status(401).json({
+        message: "User not authenticated"
+      });
+    }
+
+    const user = await User.findById(userId).select('-password'); // Exclude password
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found"
+      });
+    }
+
+    res.status(200).json({
+      message: "User  fetched successfully",
+      user
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      message: "Server error"
+    });
+  }
+};

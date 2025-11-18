@@ -1,24 +1,28 @@
-import nodemailer from "nodemailer"
+import nodemailer from "nodemailer";
+import dotenv from "dotenv";
+dotenv.config(); // MUST be at the top
 
-// Create a test account or replace with real credentials.
 const transporter = nodemailer.createTransport({
-  service: "gmail",
-  port: 465,
-  secure: true, // true for 465, false for other ports
+  service: "gmail", // lowercase
   auth: {
     user: process.env.APP_EMAIL,
-    pass: process.env.APP_PASSWORD,
+    pass: process.env.APP_PASSWORD, // Gmail App Password
   },
 });
 
+console.log("Email:", process.env.APP_EMAIL);
 
-   export const SendOTP = async(to , otp)=>{
-  await transporter.sendMail({
-    from: process.env.APP_EMAIL,
-    to,
-    subject: "Reset your password",
-    html:`<p> your otp to reset password ${otp} ` // HTML body
-  });
-
-  
-  };
+export const SendOTP = async (to, otp) => {
+  try {
+    await transporter.sendMail({
+      from: process.env.APP_EMAIL,
+      to,
+      subject: "Reset your password",
+      html: `<p>Your OTP to reset password is ${otp}</p>`,
+    });
+    console.log("OTP sent successfully");
+  } catch (error) {
+    console.error("Error sending OTP:", error);
+    throw error;
+  }
+};

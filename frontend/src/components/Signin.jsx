@@ -26,10 +26,12 @@ const validationSchema = Yup.object({
 const Signup = () => {
   const navigate= useNavigate()
 
-  const { data, isLoading, isError, error, mutate } = useMutation({
+  const { data, isPending, isError, error, mutate } = useMutation({
       mutationFn: loginuser,
       onSuccess: (data) => {
+         navigate("/");
         console.log("signup success", data);
+        navigate("/")
         // You might want to navigate or show success message here
       },
       onError: (error) => {
@@ -127,10 +129,11 @@ const Signup = () => {
 
           {/* Signup Button */}
           <button
+            disabled={isPending}
             type="submit"
             className="w-full text-lg font-medium mt-2 px-2 py-3 bg-[#ff4d2d] rounded-lg text-white active:scale-95 transform transition-transform duration-200"
           >
-           {isLoading ? <ClipLoader  size={25}  color="#ffff"/> :"Signup"}
+           {isPending ? <ClipLoader  size={25}  color="#ffff"/> :"Login"}
           </button>
 
           <p className="mt-2 text-center">

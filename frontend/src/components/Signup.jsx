@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useFormik } from "formik";
 import { useNavigate } from "react-router";
 import { signupuser } from "../api/authapicall";
-
+import ClipLoader from "react-spinners/ClipLoader";
 const validationSchema = Yup.object({
   fullname: Yup.string()
     .required("Fullname is required")
@@ -33,9 +33,10 @@ const Signup = () => {
   const [activerole, setActiverole] = useState("user");
 
   // Fixed useMutation hook - removed extra comma and fixed typo
-  const { data, isLoading, isError, error, mutate } = useMutation({
+  const { data, isPending, isError, error, mutate } = useMutation({
     mutationFn: signupuser,
     onSuccess: (data) => {
+      navigate("/")
       console.log("signup success", data);
       // You might want to navigate or show success message here
     },
@@ -189,10 +190,10 @@ const Signup = () => {
           {/* Signup Button */}
           <button
             type="submit"
-            disabled={isLoading}
+            disabled={isPending}
             className="w-full text-lg font-medium mt-2 px-2 py-3 bg-[#ff4d2d] rounded-lg text-white active:scale-95 transform transition-transform duration-200 disabled:opacity-50"
           >
-            {isLoading ? "Signing up..." : "Signup"}
+            {isPending ? <ClipLoader  size={25}  color="#ffff"/> :"Signup"}
           </button>
 
           {isError && (
